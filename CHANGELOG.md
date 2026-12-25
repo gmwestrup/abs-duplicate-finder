@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+- Logo and icon set: `brand/logo.svg`, PNGs, and a multi-size `favicon.ico`
+- Simplified mark for 24px and below, so the tab icon stays legible
+- The app now shows the icon in the browser tab (embedded inline, still one file)
+- Wordmark header on the README, in light and dark versions
+
 ## 2.0.1
 - Readable error page instead of a generic 500
 - Clear message when the config folder isn't writable (wrong owner on the /config mount)

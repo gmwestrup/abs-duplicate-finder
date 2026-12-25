@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ABS Duplicate Finder  v2.0
+ABS Duplicate Finder  v2.1.0
 Finds likely duplicate items in Audiobookshelf libraries and shows them side by side.
 
 Windows : double-click abs_dupes.pyw  (opens http://127.0.0.1:5057 in your browser)
@@ -41,7 +41,7 @@ import webbrowser
 from collections import defaultdict
 
 APP_NAME = "ABS Duplicate Finder"
-VERSION = "2.0"
+VERSION = "2.1.0"
 IN_DOCKER = os.path.exists("/.dockerenv") or os.environ.get("IN_DOCKER") == "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_DIR = "/config" if IN_DOCKER else BASE_DIR
@@ -1351,6 +1351,7 @@ textarea.mapbox{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid var
 HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }} · ABS Duplicate Finder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2256%22%20fill%3D%22%232D5A4B%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%2246%22%20width%3D%2264%22%20height%3D%22140%22%20rx%3D%2210%22%20fill%3D%22%23E7EBE4%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2272%22%20width%3D%2244%22%20height%3D%2211%22%20rx%3D%225.5%22%20fill%3D%22%232D5A4B%22%20opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22150%22%20width%3D%2244%22%20height%3D%2211%22%20rx%3D%225.5%22%20fill%3D%22%232D5A4B%22%20opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%2246%22%20width%3D%2264%22%20height%3D%22140%22%20rx%3D%2210%22%20fill%3D%22%23D6A02A%22%2F%3E%3Crect%20x%3D%22138%22%20y%3D%2272%22%20width%3D%2244%22%20height%3D%2211%22%20rx%3D%225.5%22%20fill%3D%22%232A2006%22%20opacity%3D%22.36%22%2F%3E%3Crect%20x%3D%22138%22%20y%3D%22150%22%20width%3D%2244%22%20height%3D%2211%22%20rx%3D%225.5%22%20fill%3D%22%232A2006%22%20opacity%3D%22.36%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%22186%22%20width%3D%22188%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%23E7EBE4%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>{{ css|safe }}</style></head>"""

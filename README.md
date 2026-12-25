@@ -1,4 +1,7 @@
-# ABS Duplicate Finder
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-dark.png">
+  <img src="brand/wordmark-light.png" alt="ABS Duplicate Finder" width="760">
+</picture>
 
 Find, compare and clean up duplicate audiobooks in [Audiobookshelf](https://www.audiobookshelf.org/).
 
@@ -134,6 +137,10 @@ On Windows these sit next to the script; in Docker they're in `/config`.
 ## Publishing
 
 See [PUSH.md](PUSH.md) if you are pushing your own copy to GitHub.
+
+## Brand assets
+
+The logo, icon set and `favicon.ico` live in [`brand/`](brand/).
 
 ## License
 

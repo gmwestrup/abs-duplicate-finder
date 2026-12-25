@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ABS Duplicate Finder">
+  <title>ABS Duplicate Finder</title>
+  <rect width="256" height="256" rx="56" fill="#2D5A4B"/>
+  <rect x="50" y="46" width="64" height="140" rx="10" fill="#E7EBE4"/>
+  <rect x="60" y="72" width="44" height="11" rx="5.5" fill="#2D5A4B" opacity=".38"/>
+  <rect x="60" y="150" width="44" height="11" rx="5.5" fill="#2D5A4B" opacity=".38"/>
+  <rect x="128" y="46" width="64" height="140" rx="10" fill="#D6A02A"/>
+  <rect x="138" y="72" width="44" height="11" rx="5.5" fill="#2A2006" opacity=".36"/>
+  <rect x="138" y="150" width="44" height="11" rx="5.5" fill="#2A2006" opacity=".36"/>
+  <rect x="34" y="186" width="188" height="20" rx="8" fill="#E7EBE4"/>
+</svg>
