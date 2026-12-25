@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ABS Duplicate Finder  v2.1.1
+ABS Duplicate Finder  v2.1.2
 Finds likely duplicate items in Audiobookshelf libraries and shows them side by side.
 
 Windows : double-click abs_dupes.pyw  (opens http://127.0.0.1:5057 in your browser)
@@ -41,7 +41,7 @@ import webbrowser
 from collections import defaultdict
 
 APP_NAME = "ABS Duplicate Finder"
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 IN_DOCKER = os.path.exists("/.dockerenv") or os.environ.get("IN_DOCKER") == "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_DIR = "/config" if IN_DOCKER else BASE_DIR
@@ -1235,6 +1235,9 @@ a{color:var(--shelf)}
 .wrap{max-width:78rem;margin:0 auto;padding:0 1.25rem}
 .top{border-bottom:1px solid var(--rule);padding:1.5rem 0 1rem;margin-bottom:1.5rem}
 .top h1{margin:0;font-size:2rem;line-height:1.1;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:1rem}
+.brand .mark{width:3rem;height:3rem;flex:none;display:block}
+@media (max-width:30rem){.brand .mark{width:2.4rem;height:2.4rem}.top h1{font-size:1.6rem}}
 .where{margin:.35rem 0 0;color:var(--muted)}
 .where a{margin-right:1rem}
 .quiet{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
@@ -1359,9 +1362,11 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 MAIN_HTML = HEAD.replace("{{ title }}", "Duplicates") + """
 <body>
 <header class="top"><div class="wrap">
-  <h1>Duplicate finder</h1>
-  <p class="where">Audiobookshelf at <a href="{{ s.abs_url }}" target="_blank" rel="noopener">{{ s.abs_url }}</a>
-  <a href="{{ url_for('settings') }}">Change connection</a></p>
+  <div class="brand"><!--logo--><div>
+    <h1>Duplicate finder</h1>
+    <p class="where">Audiobookshelf at <a href="{{ s.abs_url }}" target="_blank" rel="noopener">{{ s.abs_url }}</a>
+    <a href="{{ url_for('settings') }}">Change connection</a></p>
+  </div></div>
 </div></header>
 <main class="wrap">
 {% if lib_error %}<div class="notice bad">{{ lib_error }} <a href="{{ url_for('settings') }}">Check connection</a></div>{% endif %}
@@ -1516,8 +1521,10 @@ MAIN_HTML = HEAD.replace("{{ title }}", "Duplicates") + """
 SETTINGS_HTML = HEAD.replace("{{ title }}", "Connection") + """
 <body>
 <header class="top"><div class="wrap">
-  <h1>Connect to Audiobookshelf</h1>
-  {% if s.abs_url and s.token %}<p class="where"><a href="{{ url_for('index') }}">Back to duplicates</a></p>{% endif %}
+  <div class="brand"><!--logo--><div>
+    <h1>Connect to Audiobookshelf</h1>
+    {% if s.abs_url and s.token %}<p class="where"><a href="{{ url_for('index') }}">Back to duplicates</a></p>{% endif %}
+  </div></div>
 </div></header>
 <main class="wrap form-narrow">
   {% if message %}<div class="notice {{ '' if ok else 'bad' }}">{{ message }}
@@ -1735,6 +1742,12 @@ ITEM_HTML = HEAD.replace("{{ title }}", "Item") + """
 </main>
 </body></html>
 """
+
+LOGO_SVG = ('<svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><rect width="256" height="256" rx="56" fill="#2D5A4B"/><rect x="50" y="46" width="64" height="140" rx="10" fill="#E7EBE4"/><rect x="60" y="72" width="44" height="11" rx="5.5" fill="#2D5A4B" opacity=".38"/><rect x="60" y="150" width="44" height="11" rx="5.5" fill="#2D5A4B" opacity=".38"/><rect x="128" y="46" width="64" height="140" rx="10" fill="#D6A02A"/><rect x="138" y="72" width="44" height="11" rx="5.5" fill="#2A2006" opacity=".36"/><rect x="138" y="150" width="44" height="11" rx="5.5" fill="#2A2006" opacity=".36"/><rect x="34" y="186" width="188" height="20" rx="8" fill="#E7EBE4"/></svg>')
+
+MAIN_HTML = MAIN_HTML.replace("<!--logo-->", LOGO_SVG)
+SETTINGS_HTML = SETTINGS_HTML.replace("<!--logo-->", LOGO_SVG)
+
 
 # --------------------------------------------------------------------------- entry point
 

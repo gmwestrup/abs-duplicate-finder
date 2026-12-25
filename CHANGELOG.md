@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.2
+- The mark now appears in the app header, on the duplicates page and the
+  connection page (inlined, so the app is still a single file)
+
 ## 2.1.1
 - Docker image builds for x86-64 only. The arm64 leg ran under QEMU emulation
   and took about fifteen times as long; add it back in the workflow if an ARM
