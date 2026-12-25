@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.1
+- Docker image builds for x86-64 only. The arm64 leg ran under QEMU emulation
+  and took about fifteen times as long; add it back in the workflow if an ARM
+  machine ever needs it
+- Build cache reused between runs, so repeat builds are quicker
+- Fixed the brand PNGs and `favicon.ico`, which were written as blank
+  broken-image placeholders in 2.1.0
+- Build artifacts (`*.bundle`, `*.zip`) are no longer tracked
+
 ## 2.1.0
 - Logo and icon set: `brand/logo.svg`, PNGs, and a multi-size `favicon.ico`
 - Simplified mark for 24px and below, so the tab icon stays legible

@@ -59,7 +59,7 @@ docker compose up -d --build        # older installs: sudo docker-compose up -d 
 ```
 Open http://your-server:5057. Settings live in `./config`.
 
-A multi-arch image (amd64 and arm64) is also built by GitHub Actions and published to
+An x86-64 image is also built by GitHub Actions and published to
 `ghcr.io/gmwestrup/abs-duplicate-finder:latest`. See the comments in
 `docker-compose.yml` to use it instead of building locally.
 

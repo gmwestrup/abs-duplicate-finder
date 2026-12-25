@@ -7,6 +7,10 @@ abs_dupes_changes.log
 backups/
 config/
 
+# Build and delivery artifacts - not source
+*.bundle
+abs-duplicate-finder-v*.zip
+
 # Python
 __pycache__/
 *.py[cod]
