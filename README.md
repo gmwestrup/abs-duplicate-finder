@@ -4,7 +4,7 @@
 </picture>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Version](https://img.shields.io/badge/version-2.1.2-green)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 
@@ -87,7 +87,7 @@ Then open `http://your-server:5057`.
 
 ### Windows
 
-1. Install [Python 3.9+](https://www.python.org/downloads/), ticking
+1. Install [Python 3.10+](https://www.python.org/downloads/), ticking
    **Add Python to PATH**.
 2. Run `windows/install_windows.bat` once.
 3. Double-click `windows/abs_dupes.pyw`. Your browser opens at

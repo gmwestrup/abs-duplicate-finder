@@ -16,7 +16,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
   logic (title and author normalization, number and series guards,
   grouping, path-mapping containment) plus an edition-parity check.
 - `tools/bump_version.py` and `tools/changelog_section.py`.
-- CI workflow running the smoke test on Python 3.9 and 3.12, byte
+- CI workflow running the smoke test on Python 3.10 and 3.12, byte
   compiling both editions, validating every workflow and compose file,
   and checking that the versions agree and the changelog has a section
   for the current version.
