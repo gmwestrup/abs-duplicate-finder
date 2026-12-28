@@ -1,0 +1,25 @@
+# ============================================================
+# ABS DUPLICATE FINDER - build from this folder
+# Use this instead of docker-compose.yml when you want to run
+# your own edits rather than the published image:
+#     sudo docker compose -f docker-compose.build.yml up -d --build
+# Edit the same two paths as in docker-compose.yml.
+# ============================================================
+services:
+  abs-dupes:
+    build: .
+    image: abs-duplicate-finder:local
+    container_name: abs-dupes
+    ports:
+      - "5057:5057"
+    volumes:
+      - /path/to/abs-dupes/config:/config                 # 1. settings and scan results
+      - /path/to/your/audiobooks:/library                 # 2. same folder Audiobookshelf uses
+    environment:
+      - ABS_URL=http://your-abs-server:13378
+      - ABS_TOKEN=
+      - ABS_VERIFY_SSL=1
+      - ABS_EDITING=0
+      - PATH_MAP=/audiobooks=/library
+      - TRASH_DIR=.abs-dupes-trash
+    restart: unless-stopped

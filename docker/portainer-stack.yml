@@ -1,0 +1,31 @@
+# ============================================================
+# ABS DUPLICATE FINDER - Portainer stack
+# Portainer > Stacks > Add stack > Web editor, paste this,
+# edit the three lines marked CHANGE ME, then Deploy.
+#
+# Portainer stacks need ABSOLUTE host paths. A relative path
+# like ./config lands inside Portainer's own stack folder,
+# not where you expect.
+# ============================================================
+services:
+  abs-dupes:
+    image: ghcr.io/gmwestrup/abs-duplicate-finder:latest
+    container_name: abs-dupes
+    ports:
+      - "5057:5057"
+    volumes:
+      # CHANGE ME: settings, scan results, change log and backups.
+      # Create this folder first, or Docker makes it owned by root.
+      - /path/to/abs-dupes/config:/config
+      # CHANGE ME: the SAME host folder your Audiobookshelf container uses.
+      # Copy it from that container's volume list rather than typing it.
+      - /path/to/your/audiobooks:/library
+    environment:
+      # CHANGE ME: how you reach Audiobookshelf (host IP and port)
+      - ABS_URL=http://your-abs-server:13378
+      - ABS_TOKEN=
+      - ABS_VERIFY_SSL=1
+      - ABS_EDITING=0
+      - PATH_MAP=/audiobooks=/library
+      - TRASH_DIR=.abs-dupes-trash
+    restart: unless-stopped

@@ -1,24 +1,39 @@
-# Local settings hold your ABS API token: never commit them
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data this app creates (never source-controlled)
 abs_dupes_settings.json
 abs_dupes_dismissed.json
 abs_dupes_last_scan.json
 abs_dupes_changes.log
-*.tmp
 backups/
 config/
+.abs-dupes-trash/
 
-# Build and delivery artifacts - not source
+# Build and delivery artifacts
 *.bundle
 abs-duplicate-finder-v*.zip
+dist/
+build/
 
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+# Local override files people sometimes make from the templates
+docker/docker-compose.override.yml
+docker/docker-compose.local.yml
 
-# OS / editors
+# OS cruft
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Editors
 .vscode/
 .idea/
+*.swp
+
+# Anything a real run against a real library might drop here
+/scratch/
+/test-library/

@@ -1,0 +1,7 @@
+# Only the app file is needed in the image
+*.md
+docker-compose*.yml
+portainer-stack*.yml
+__pycache__
+*.pyc
+config/

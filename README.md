@@ -3,112 +3,118 @@
   <img src="brand/wordmark-light.png" alt="ABS Duplicate Finder" width="760">
 </picture>
 
-Find, compare and clean up duplicate audiobooks in [Audiobookshelf](https://www.audiobookshelf.org/).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Version](https://img.shields.io/badge/version-2.1.2-green)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
 
-It scans your ABS book libraries through the API, groups likely duplicates, and shows the
-copies side by side with the fields that differ highlighted. From any item you can edit its
-ABS metadata, its embedded audio tags and its `metadata.json`, and rename, move or trash its
-files and folder.
+Find, compare and clean up duplicate audiobooks in
+[Audiobookshelf](https://www.audiobookshelf.org/).
 
-One Python file. Runs the same way on Windows (double-click) and in Docker.
+It reads your ABS book libraries through the API, groups the items that
+look like copies of each other, and shows them side by side with the
+fields that differ picked out. From any item you can then fix its ABS
+metadata, its embedded audio tags and its `metadata.json`, and rename,
+move or trash its files and folder.
 
-![Duplicate groups, with differing fields highlighted](docs/duplicates.png)
+One Python file. The same file runs on Windows (double-click) and in
+Docker.
 
-## Features
+![Connect, scan, review, clean up](assets/workflow.svg)
 
-**Finding duplicates**
-- Match on ASIN or ISBN; same title and author after normalising (accents, "The",
-  "(Unabridged)", `J.R.R.` vs `J. R. R.`); same title with a different subtitle; similar
-  titles by the same author; same author and running time
-- Titles with different numbers ("Book 1" vs "Book 2") or series positions are never paired
-- Compare across libraries, and optionally pair audiobooks with ebook-only items
-- Tags each copy as Largest, Newest or Missing on disk to help you pick a keeper
-- Filter by match type, search, dismiss false positives, export to CSV
+## What it catches
 
-**Editing** (off by default)
-- ABS metadata: title, authors, narrators, series, genres, tags, year, ASIN, ISBN, description
-- Write metadata, cover and chapters into the audio files with ABS's own embed tool
-- View embedded tags per file and bulk-set them directly (mp3, m4b, flac, ogg)
-- Edit `metadata.json` with validation and automatic backups
-- Rename and move folders, rename files, move files or whole items to trash
+- **Same ASIN or ISBN** — the strongest signal, and the one that finds
+  copies filed under two different spellings of the author.
+- **Same title and author** after normalizing — accents, a leading
+  "The", bracketed tags like `(Unabridged)`, and initial spacing, so
+  `J.R.R. Tolkien` and `JRR Tolkien` are one person.
+- **Same title, different subtitle** — `Atomic Habits` against
+  `Atomic Habits: An Easy & Proven Way…`.
+- **Similar titles within one author** — fuzzy matching with an
+  adjustable threshold, blocked on the author's surname so it never
+  compares every book against every other book.
+- **Same author and running time** — catches copies whose folders are
+  named something useless like `Track 01`. The weakest signal, so these
+  are worth a closer look.
 
-![Item page: metadata, embedded tags, metadata.json and file tools](docs/item.png)
+Two guards keep series apart: titles whose **numbers** differ
+(`Book 1` against `Book 2`) are never paired, and neither are items at
+different **positions in the same series**.
 
-It follows your system's light or dark setting.
+![A duplicate group, as the app shows it](assets/duplicate-group.svg)
 
-![The same duplicate groups in dark mode](docs/duplicates-dark.png)
+## What you can do about them
 
-## Quick start
+Everything below is off until you turn editing on in Connection
+settings.
 
-### Windows
-1. Install [Python 3.9+](https://www.python.org/downloads/) (tick "Add Python to PATH").
-2. Run `install_windows.bat` once.
-3. Double-click `abs_dupes.pyw`. Your browser opens at http://127.0.0.1:5057.
+| Edit | How it is done | Afterwards |
+|---|---|---|
+| ABS metadata (title, authors, narrators, series, genres, year, ASIN, ISBN, description) | Audiobookshelf API | ABS updates its database, and rewrites `metadata.json` if "Store metadata with item" is on |
+| Write metadata, cover and chapters into the audio files | ABS's own embed tool | ABS keeps backups of the originals |
+| Embedded tags, directly | `mutagen`, across every audio file in the item | Item rescan |
+| `metadata.json` | Written to disk after a JSON check; previous copy saved to `backups/` | Item rescan |
+| Rename or move a folder | On disk, inside the mapped library folder only | Library rescan |
+| Rename or trash a file | On disk | Item rescan |
+| Trash a whole item | Folder moved to trash, item removed from ABS | Dropped from the duplicate list |
 
-Settings are saved next to the script.
+## Install
 
 ### Docker
 
-Using Portainer? See [docs/PORTAINER.md](docs/PORTAINER.md) for step-by-step instructions
-and a ready-to-paste stack file.
 ```bash
-git clone https://github.com/gmwestrup/abs-duplicate-finder.git
-cd abs-duplicate-finder
-# edit docker-compose.yml: library mount, ABS_URL, PATH_MAP
-docker compose up -d --build        # older installs: sudo docker-compose up -d --build
+docker run -d --name abs-dupes -p 5057:5057 \
+  -v /path/to/abs-dupes/config:/config \
+  -v /path/to/your/audiobooks:/library \
+  -e PATH_MAP=/audiobooks=/library \
+  ghcr.io/gmwestrup/abs-duplicate-finder:latest
 ```
-Open http://your-server:5057. Settings live in `./config`.
 
-An x86-64 image is also built by GitHub Actions and published to
-`ghcr.io/gmwestrup/abs-duplicate-finder:latest`. See the comments in
-`docker-compose.yml` to use it instead of building locally.
+Or use [`docker/docker-compose.yml`](docker/docker-compose.yml):
+
+```bash
+cd docker
+docker compose up -d
+```
+
+Using Portainer? Paste
+[`docker/portainer-stack.yml`](docker/portainer-stack.yml) into
+**Stacks → Add stack → Web editor**, and see
+[docs/PORTAINER.md](docs/PORTAINER.md) for the step-by-step version.
+
+Then open `http://your-server:5057`.
+
+### Windows
+
+1. Install [Python 3.9+](https://www.python.org/downloads/), ticking
+   **Add Python to PATH**.
+2. Run `windows/install_windows.bat` once.
+3. Double-click `windows/abs_dupes.pyw`. Your browser opens at
+   `http://127.0.0.1:5057`.
+
+Settings are saved next to the script.
 
 ## Connecting
 
 | Setting | What to enter |
 |---|---|
-| Server address | The URL you open ABS at, including port and any sub-path. From Docker, use the host's IP, not `localhost`. |
-| API token | ABS → Settings → API Keys (or Users → your user on older versions). Use an **admin** user if you want to edit. |
-| Path mapping | Only for file editing. One per line: `<folder as ABS shows it>=<same folder as this app sees it>` |
+| Server address | The URL you open ABS at, including the port and any sub-path. From Docker use the host's IP, not `localhost`. |
+| API token | ABS → Settings → API Keys. An **admin** user's token is needed for editing, rescans and embedding. |
+| Path mapping | Only needed for file editing. One per line: `<folder as ABS shows it>=<same folder as this app sees it>` |
 
 Path mapping examples:
 
 ```
-/audiobooks=/library                     # Docker, with the library mounted at /library
-/audiobooks=Z:\Audiobooks                # Windows, mapped drive
+/audiobooks=/library                      # Docker, library mounted at /library
+/audiobooks=Z:\Audiobooks                 # Windows, mapped drive
 /audiobooks=\\server\share\Audiobooks     # Windows, network path
 ```
 
-![Connection settings, showing a path mapping that resolved](docs/settings.png)
+The left side is the path **Audiobookshelf** reports, not a host path.
+The settings page tells you whether each mapped folder was found.
 
-The settings page shows whether each mapped folder can be found.
-
-## How edits are applied
-
-| Edit | Method | Afterwards |
-|---|---|---|
-| Metadata | ABS API | ABS updates its database, and rewrites `metadata.json` if "Store metadata with item" is on |
-| Embed into audio files | ABS embed tool (ffmpeg) | ABS keeps backups of the originals |
-| Embedded tags, direct | mutagen, on every audio file in the item | Item rescan |
-| `metadata.json` | Written after a JSON check; previous copy saved to `backups/` | Item rescan |
-| Rename or move folder | On disk, inside the mapped folder only | Library rescan |
-| Rename or trash a file | On disk | Item rescan |
-| Trash whole item | Folder moved to trash, item removed from ABS | Removed from the duplicate list |
-
-## Safety
-
-- Scanning is read-only. Editing stays off until you turn it on in settings.
-- Nothing is deleted. Trash is a folder (default `.abs-dupes-trash`) in the library root
-  containing a `.ignore` file so ABS skips it. Empty it yourself when you're sure.
-- Every path is checked to stay inside the mapped library folder. Names containing `/`,
-  `..` or characters Windows can't use are refused.
-- Every change is written as one JSON line to `abs_dupes_changes.log`.
-- Editing forms carry a per-run token, so other web pages can't trigger changes.
-- Your API token is stored in `abs_dupes_settings.json`, which `.gitignore` excludes.
-
-Try it on a test item before a big cleanup, and keep backups of your library.
-
-## Configuration reference
+## Configuration
 
 | Environment variable | Default | Purpose |
 |---|---|---|
@@ -122,25 +128,52 @@ Try it on a test item before a big cleanup, and keep backups of your library.
 
 Values saved in the web UI take priority over environment variables.
 
-## Files it creates
+## Safety
 
-| File | Contents |
-|---|---|
-| `abs_dupes_settings.json` | Connection and editing settings, including your token |
-| `abs_dupes_last_scan.json` | The last scan's results |
-| `abs_dupes_dismissed.json` | Groups marked "Not duplicates" |
-| `abs_dupes_changes.log` | One line per change made |
-| `backups/` | Previous versions of edited `metadata.json` files |
+- **Scanning never writes.** Editing stays off until you turn it on.
+- **Nothing is deleted.** Trash is a folder inside the library root
+  holding a `.ignore` file, so Audiobookshelf skips it. Empty it
+  yourself when you are satisfied.
+- Every path is checked to stay inside the mapped library folder, and
+  names containing `/`, `..` or characters Windows rejects are refused.
+- Every change is appended to `abs_dupes_changes.log` as one JSON line.
+- Editing forms carry a per-run token, so another web page cannot
+  trigger changes.
+- Your API token is stored in `abs_dupes_settings.json`, which
+  `.gitignore` excludes.
 
-On Windows these sit next to the script; in Docker they're in `/config`.
+See [SECURITY.md](SECURITY.md) for what the tool changes and how to
+reduce the risk.
 
-## Publishing
+## How the matching works
 
-See [PUSH.md](PUSH.md) if you are pushing your own copy to GitHub.
+1. Every item is reduced to a comparison key: the title lowercased and
+   stripped of accents, punctuation, a leading article and junk words
+   like `unabridged`; the author with initials joined (`J.R.R.` and
+   `JRR` collapse to `jrr`).
+2. Exact keys are bucketed — same ASIN, same ISBN, same title and
+   author. A bucket that grows unreasonably large is treated as a junk
+   value rather than a pile of duplicates and skipped.
+3. Fuzzy comparison runs only **within an author's surname block**, so
+   the work stays close to linear on a big library. `rapidfuzz` is used
+   when present; otherwise it falls back to the standard library's
+   `difflib`, which is slower but needs nothing installed.
+4. Running-time matches allow about 0.05% drift — roughly 18 seconds on
+   a ten-hour book.
+5. Matches are merged with a union-find pass, so three copies of one
+   book form one group rather than three pairs.
 
-## Brand assets
+## Contributing and security
 
-The logo, icon set and `favicon.ico` live in [`brand/`](brand/).
+- [CONTRIBUTING.md](CONTRIBUTING.md) — what is most useful to send, and
+  the invariants a change must not break.
+- [SECURITY.md](SECURITY.md) — what the tool can change, and how to
+  report a vulnerability.
+
+## Changelog and releases
+
+- [CHANGELOG.md](CHANGELOG.md) — what changed in each version.
+- [RELEASING.md](RELEASING.md) — how a release is cut.
 
 ## License
 

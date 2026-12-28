@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false      # one flaky/cancelled job must not cancel the others
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Byte-compile both editions
+        run: |
+          python -m py_compile docker/abs_dupes.pyw
+          python -m py_compile windows/abs_dupes.pyw
+          python -m py_compile tools/bump_version.py tools/changelog_section.py
+
+      - name: Run smoke test
+        run: python tests/test_smoke.py
+
+      - name: Validate compose files
+        run: |
+          pip install pyyaml
+          python -c "
+          import yaml
+          for f in ['docker/docker-compose.yml', 'docker/docker-compose.build.yml', 'docker/portainer-stack.yml']:
+              d = yaml.safe_load(open(f))
+              assert 'services' in d and 'abs-dupes' in d['services'], f
+              print(f, 'OK')
+          "
+
+      - name: Validate workflow files and version consistency
+        run: |
+          python -c "
+          import yaml, glob, re, filecmp
+          for f in glob.glob('.github/workflows/*.yml'):
+              yaml.safe_load(open(f)); print(f, 'OK')
+          assert filecmp.cmp('docker/abs_dupes.pyw', 'windows/abs_dupes.pyw', shallow=False), \
+              'docker and windows editions are not byte-identical'
+          v = lambda p: re.search(r'^VERSION = \"([^\"]+)\"', open(p).read(), re.M).group(1)
+          ver = v('docker/abs_dupes.pyw')
+          assert ver == v('windows/abs_dupes.pyw'), 'docker and windows VERSION differ'
+          assert re.fullmatch(r'\d+\.\d+\.\d+', ver), f'VERSION {ver} is not X.Y.Z'
+          badge = 'version-' + ver + '-green'
+          assert badge in open('README.md').read(), 'README version badge does not match ' + ver
+          print('version', ver, 'matches in both editions and the README badge')
+          "
+
+      - name: Check the changelog has a section for this version
+        run: |
+          V=$(grep -m1 -E '^VERSION = "' docker/abs_dupes.pyw | sed -E 's/.*"([^"]+)".*/\1/')
+          python tools/changelog_section.py "$V" > /dev/null
+          echo "CHANGELOG has a section for $V"

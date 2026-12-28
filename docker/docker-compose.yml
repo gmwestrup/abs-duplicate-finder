@@ -1,0 +1,42 @@
+# ============================================================
+# ABS DUPLICATE FINDER - compose file
+# Works pasted into Portainer as a Stack, or via SSH:
+#     sudo docker compose up -d
+#
+# This file pulls the published image. To build from this
+# folder instead, use docker-compose.build.yml.
+#
+# NAS NOTE: host paths are case-sensitive, and some systems
+# put shares under a prefix such as /share. Copy the library
+# path from your Audiobookshelf container's own volume list
+# rather than typing it - a path that does not exist becomes
+# an empty folder inside the container, and the app will then
+# report that it cannot find your files.
+#
+# EDIT THE TWO PATHS BELOW before running:
+#   1. config  = where settings, scan results and the log live
+#   2. library = the SAME host folder Audiobookshelf uses
+# ============================================================
+services:
+  abs-dupes:
+    image: ghcr.io/gmwestrup/abs-duplicate-finder:latest
+    container_name: abs-dupes
+    ports:
+      - "5057:5057"
+    volumes:
+      - /path/to/abs-dupes/config:/config                 # 1. settings and scan results
+      - /path/to/your/audiobooks:/library                 # 2. same folder Audiobookshelf uses
+    environment:
+      # The address you open Audiobookshelf at. From inside Docker use the
+      # host's IP, not localhost. You can also leave this blank and enter it
+      # in the web UI.
+      - ABS_URL=http://your-abs-server:13378
+      # Leave blank and paste the token in the web UI, so it is not stored here
+      - ABS_TOKEN=
+      - ABS_VERIFY_SSL=1
+      # Set to 1 only when you want to allow editing, renaming and trashing
+      - ABS_EDITING=0
+      # "<path as Audiobookshelf shows it>=<path inside this container>"
+      - PATH_MAP=/audiobooks=/library
+      - TRASH_DIR=.abs-dupes-trash
+    restart: unless-stopped

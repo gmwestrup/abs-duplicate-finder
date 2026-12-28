@@ -1,0 +1,121 @@
+name: Release
+
+# Automatic releases (same model as Shelfwright).
+#   Add notes under "## [Unreleased]" in CHANGELOG.md, bump the version
+#   (python tools/bump_version.py X.Y.Z), commit, push to main  ->  this workflow:
+#     1. checks both editions are byte-identical and agree on the version,
+#     2. runs the smoke test,
+#     3. builds abs-duplicate-finder-vX.Y.Z.zip plus docker and windows zips,
+#     4. creates the GitHub Release + tag vX.Y.Z with those attached and the
+#        matching CHANGELOG section as the release notes,
+#     5. starts the Docker publish workflow for that tag (tags made with the
+#        built-in token do not trigger other workflows by themselves).
+#   If release vX.Y.Z already exists, nothing happens - so ordinary pushes are safe.
+#   Run it by hand any time from the Actions tab (Release -> Run workflow).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docker/abs_dupes.pyw"
+      - "windows/abs_dupes.pyw"
+  workflow_dispatch:
+
+permissions:
+  contents: write     # create the tag + release
+  actions: write      # start the Docker publish workflow for the new tag
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Read and check the version
+        id: v
+        run: |
+          D=$(grep -m1 -E '^VERSION = "' docker/abs_dupes.pyw | sed -E 's/.*"([^"]+)".*/\1/')
+          W=$(grep -m1 -E '^VERSION = "' windows/abs_dupes.pyw | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ "$D" != "$W" ]; then
+            echo "::error::Version mismatch: docker=$D windows=$W - bump both (python tools/bump_version.py X.Y.Z)"; exit 1
+          fi
+          if ! cmp -s docker/abs_dupes.pyw windows/abs_dupes.pyw; then
+            echo "::error::docker/abs_dupes.pyw and windows/abs_dupes.pyw are not byte-identical"; exit 1
+          fi
+          if ! [[ "$D" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::version '$D' is not X.Y.Z"; exit 1
+          fi
+          echo "version=$D" >> "$GITHUB_OUTPUT"
+          if gh release view "v$D" >/dev/null 2>&1 || git rev-parse -q --verify "refs/tags/v$D" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release v$D already exists - nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Will create release v$D"
+          fi
+
+      - uses: actions/setup-python@v6
+        if: steps.v.outputs.exists == 'false'
+        with:
+          python-version: "3.12"
+
+      - name: Smoke test before releasing
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          pip install -r requirements.txt
+          python tests/test_smoke.py
+
+      - name: Release notes from CHANGELOG
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          python tools/changelog_section.py "${{ steps.v.outputs.version }}" > notes.md
+          {
+            echo ""
+            echo "---"
+            echo "**Downloads:** \`abs-duplicate-finder-v*.zip\` is the whole project (opens into an \`abs-duplicate-finder\` folder); the \`-docker-\` and \`-windows-\` zips hold just that edition."
+            echo ""
+            echo "**Docker:** \`ghcr.io/${{ github.repository_owner }}/abs-duplicate-finder:${{ steps.v.outputs.version }}\`"
+          } >> notes.md
+
+      - name: Build the zips
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          mkdir -p dist
+          # Each zip opens into a plain "abs-duplicate-finder" folder (no version in
+          # the folder name; the version lives in the zip's file name). No .git inside.
+          git archive --format=zip --prefix="abs-duplicate-finder/" \
+            -o "dist/abs-duplicate-finder-v$V.zip" HEAD
+          git archive --format=zip --prefix="abs-duplicate-finder/" \
+            -o "dist/abs-duplicate-finder-docker-v$V.zip" HEAD \
+            docker README.md LICENSE CHANGELOG.md SECURITY.md docs
+          git archive --format=zip --prefix="abs-duplicate-finder/" \
+            -o "dist/abs-duplicate-finder-windows-v$V.zip" HEAD \
+            windows requirements.txt README.md LICENSE CHANGELOG.md SECURITY.md
+          ls -l dist
+
+      - name: Create the release
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          gh release create "v$V" dist/*.zip \
+            --title "ABS Duplicate Finder v$V" \
+            --notes-file notes.md \
+            --target "$GITHUB_SHA"
+
+      - name: Build and publish the Docker image for this tag
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          # A tag pushed with the built-in token does not trigger other workflows,
+          # so start the image build explicitly against the new tag.
+          gh workflow run docker-publish.yml --ref "v$V"

@@ -8,12 +8,12 @@ Before you start, collect three things:
 
 | You need | Where to find it |
 |---|---|
-| The ABS address | The URL you open Audiobookshelf at, with its port, e.g. `http://192.168.1.50:13378` |
+| The ABS address | The URL you open Audiobookshelf at, with its port, e.g. `http://your-abs-server:13378` |
 | An ABS API token | ABS → Settings → API Keys. Use an **admin** user if you want to edit anything. |
 | The library path ABS uses | ABS → Settings → Libraries → edit your library. It shows the folder, often `/audiobooks`. |
 
 And, on the host, the folder that path points at (the one mounted into the ABS container),
-for example `/volume1/Media/Audiobooks`.
+for example `/path/to/your/audiobooks`.
 
 ---
 
@@ -34,7 +34,7 @@ Custom, URL `ghcr.io`, username `gmwestrup`, password = a GitHub personal access
 1. Portainer → **Stacks** → **Add stack**.
 2. Name: `abs-dupes`.
 3. Build method: **Web editor**.
-4. Paste the contents of [`docker-compose.portainer.yml`](../docker-compose.portainer.yml).
+4. Paste the contents of [`docker/portainer-stack.yml`](../docker/portainer-stack.yml).
 5. Edit the lines marked CHANGE ME:
    - the config folder on the left of `:/config`
    - your audiobook folder on the left of `:/library`
@@ -75,12 +75,12 @@ Use this if you want Portainer to build your own edits.
 
 **Paths must be absolute.** In a Portainer stack, `./config` points at Portainer's own
 internal stack folder, which is not where you think it is. Always use full host paths like
-`/volume1/Docker/abs-dupes/config`.
+`/path/to/abs-dupes/config`.
 
 **The mapping is the part people get wrong.** The left side of `PATH_MAP` is the path *ABS*
 shows, not a host path. The right side is the path *inside this container*. So if ABS shows
 `/audiobooks` and you mounted your books at `/library` here, it's `/audiobooks=/library`.
-If ABS shows the raw host path instead (e.g. `/volume1/Media/Audiobooks`), use that on the
+If ABS shows the raw host path instead (e.g. the full host path), use that on the
 left.
 
 **Talking to ABS over the Docker network.** If Audiobookshelf runs on the same Docker host,

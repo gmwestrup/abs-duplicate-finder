@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300"
+     role="img" aria-label="Connect, scan, review and clean up: how ABS Duplicate Finder works">
+  <title>Connect, scan, review, clean up</title>
+  <style>
+    .t { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .step-n { font-size: 13px; font-weight: 700; fill: #D6A02A; letter-spacing: .08em; }
+    .step-h { font-size: 19px; font-weight: 700; fill: #1B252D; }
+    .step-b { font-size: 13.5px; fill: #56635B; }
+    .note   { font-size: 13px; fill: #56635B; font-style: italic; }
+    .safe   { font-size: 12.5px; font-weight: 700; fill: #2D5A4B; }
+  </style>
+
+  <rect width="960" height="300" rx="14" fill="#E7EBE4"/>
+
+  <!-- step 1 -->
+  <g>
+    <rect x="24" y="30" width="206" height="156" rx="10" fill="#F7F9F5" stroke="#C3CCC0"/>
+    <rect x="24" y="30" width="206" height="5" rx="2.5" fill="#2D5A4B"/>
+    <text class="t step-n" x="44" y="62">STEP 1</text>
+    <text class="t step-h" x="44" y="88">Connect</text>
+    <text class="t step-b" x="44" y="113">Audiobookshelf address</text>
+    <text class="t step-b" x="44" y="132">and an API token.</text>
+    <text class="t step-b" x="44" y="158">Read-only to start.</text>
+  </g>
+  <path d="M242 108 h30 m-7 -6 l7 6 l-7 6" fill="none" stroke="#56635B" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- step 2 -->
+  <g>
+    <rect x="284" y="30" width="206" height="156" rx="10" fill="#F7F9F5" stroke="#C3CCC0"/>
+    <rect x="284" y="30" width="206" height="5" rx="2.5" fill="#2D5A4B"/>
+    <text class="t step-n" x="304" y="62">STEP 2</text>
+    <text class="t step-h" x="304" y="88">Scan</text>
+    <text class="t step-b" x="304" y="113">ASIN or ISBN, title and</text>
+    <text class="t step-b" x="304" y="132">author, subtitles, fuzzy</text>
+    <text class="t step-b" x="304" y="151">titles, running time.</text>
+    <text class="t step-b" x="304" y="174">Nothing is changed.</text>
+  </g>
+  <path d="M502 108 h30 m-7 -6 l7 6 l-7 6" fill="none" stroke="#56635B" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- step 3 -->
+  <g>
+    <rect x="544" y="30" width="206" height="156" rx="10" fill="#F7F9F5" stroke="#C3CCC0"/>
+    <rect x="544" y="30" width="206" height="5" rx="2.5" fill="#D6A02A"/>
+    <text class="t step-n" x="564" y="62">STEP 3</text>
+    <text class="t step-h" x="564" y="88">Review</text>
+    <text class="t step-b" x="564" y="113">Copies side by side, the</text>
+    <text class="t step-b" x="564" y="132">fields that differ picked</text>
+    <text class="t step-b" x="564" y="151">out. Dismiss the ones</text>
+    <text class="t step-b" x="564" y="170">that are not duplicates.</text>
+  </g>
+  <path d="M762 108 h30 m-7 -6 l7 6 l-7 6" fill="none" stroke="#56635B" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- step 4 -->
+  <g>
+    <rect x="804" y="30" width="132" height="156" rx="10" fill="#F7F9F5" stroke="#C3CCC0"/>
+    <rect x="804" y="30" width="132" height="5" rx="2.5" fill="#D6A02A"/>
+    <text class="t step-n" x="824" y="62">STEP 4</text>
+    <text class="t step-h" x="824" y="88">Clean up</text>
+    <text class="t step-b" x="824" y="113">Fix metadata,</text>
+    <text class="t step-b" x="824" y="132">tags and files.</text>
+    <text class="t step-b" x="824" y="158">Opt in first.</text>
+  </g>
+
+  <!-- safety rail -->
+  <g>
+    <rect x="24" y="212" width="912" height="60" rx="10" fill="#F7F9F5" stroke="#C3CCC0"/>
+    <rect x="24" y="212" width="6" height="60" rx="3" fill="#2D5A4B"/>
+    <text class="t safe" x="48" y="238">Editing is off until you turn it on. Nothing is deleted.</text>
+    <text class="t note" x="48" y="258">Files you remove are moved to a trash folder inside the library, marked so Audiobookshelf skips it. Every change is logged.</text>
+  </g>
+</svg>

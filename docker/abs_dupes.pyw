@@ -375,6 +375,22 @@ REASONS = {  # label -> strength (lower is stronger)
 }
 
 
+def different_entry(a, b):
+    """True when two items are plainly different entries rather than copies.
+
+    Used by the weaker matchers. A number or series position that both
+    items carry and that disagrees (Book 1 vs Book 2, #2 vs #4) rules a
+    pair out. One side having no number at all is not evidence either
+    way - that is the "Track 01" case, where the folder name tells us
+    nothing - so those are still allowed to match.
+    """
+    if a["_seq"] and b["_seq"] and a["_seq"] != b["_seq"]:
+        return True
+    if a["_nums"] and b["_nums"] and a["_nums"] != b["_nums"]:
+        return True
+    return False
+
+
 def find_duplicates(recs, opts, progress=None):
     n = len(recs)
     parent = list(range(n))
@@ -461,6 +477,8 @@ def find_duplicates(recs, opts, progress=None):
                     for y in range(x + 1, len(aids)):
                         if recs[aids[y]]["duration"] - da > tol:
                             break
+                        if different_entry(recs[aids[x]], recs[aids[y]]):
+                            continue  # different entries in a series
                         link(aids[x], aids[y], "Same author and length")
 
     # assemble groups
