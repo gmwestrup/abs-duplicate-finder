@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-27
+
 ### Added
 
 - `CONTRIBUTING.md`, `SECURITY.md`, `RELEASING.md`, a pull request
@@ -100,7 +102,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Change log of every edit, per-run form token, and path containment
   checks that keep every operation inside the mapped library folder.
 
-[Unreleased]: https://github.com/gmwestrup/abs-duplicate-finder/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/gmwestrup/abs-duplicate-finder/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/gmwestrup/abs-duplicate-finder/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/gmwestrup/abs-duplicate-finder/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/gmwestrup/abs-duplicate-finder/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/gmwestrup/abs-duplicate-finder/compare/v2.0.1...v2.1.0

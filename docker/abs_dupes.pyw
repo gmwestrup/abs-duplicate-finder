@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ABS Duplicate Finder  v2.1.2
+ABS Duplicate Finder  v2.2.0
 Finds likely duplicate items in Audiobookshelf libraries and shows them side by side.
 
 Windows : double-click abs_dupes.pyw  (opens http://127.0.0.1:5057 in your browser)
@@ -41,7 +41,7 @@ import webbrowser
 from collections import defaultdict
 
 APP_NAME = "ABS Duplicate Finder"
-VERSION = "2.1.2"
+VERSION = "2.2.0"
 IN_DOCKER = os.path.exists("/.dockerenv") or os.environ.get("IN_DOCKER") == "1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_DIR = "/config" if IN_DOCKER else BASE_DIR

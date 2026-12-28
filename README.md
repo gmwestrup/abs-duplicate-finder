@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-2.1.2-green)
+![Version](https://img.shields.io/badge/version-2.2.0-green)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 
 Find, compare and clean up duplicate audiobooks in
